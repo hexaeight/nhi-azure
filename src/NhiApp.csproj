@@ -1,0 +1,44 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <!-- HexaEight NHI on Azure Functions: .NET 10 isolated worker, Flex Consumption.
+       HexaEight's part: lib/HexaEight.NhiHost.dll (one file) + Program.cs, NhiRoutes.cs.
+       Your cloud, in readable source: src/Cloud/ (your Blob store, your Key Vault keys) and AzureIpBlocker.cs.
+       Your part: the handlers in Handlers/. For an nhi-agent (type "public"), you set who may call it from Glyph.
+       Add the NuGet packages your handlers need with `dotnet add package`. -->
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <AzureFunctionsVersion>v4</AzureFunctionsVersion>
+    <OutputType>Exe</OutputType>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <InvariantGlobalization>true</InvariantGlobalization>
+    <RootNamespace>NhiApp</RootNamespace>
+    <AssemblyName>NhiApp</AssemblyName>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <FrameworkReference Include="Microsoft.AspNetCore.App" />
+    <PackageReference Include="Microsoft.Azure.Functions.Worker" Version="2.52.0" />
+    <PackageReference Include="Microsoft.Azure.Functions.Worker.Sdk" Version="2.1.0" />
+    <PackageReference Include="Microsoft.Azure.Functions.Worker.Extensions.Http.AspNetCore" Version="2.1.1" />
+    <!-- Your cloud: used only by src/Cloud/ and AzureIpBlocker.cs (same versions as before). -->
+    <PackageReference Include="Azure.Identity" Version="1.13.1" />
+    <PackageReference Include="Azure.Security.KeyVault.Keys" Version="4.7.0" />
+    <PackageReference Include="Azure.Storage.Blobs" Version="12.22.2" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <!-- HexaEight: one file, its own libraries inside. -->
+    <Reference Include="HexaEight.NhiHost">
+      <HintPath>lib\HexaEight.NhiHost.dll</HintPath>
+      <Private>true</Private>
+    </Reference>
+  </ItemGroup>
+
+  <ItemGroup>
+    <None Update="host.json" CopyToOutputDirectory="PreserveNewest" />
+    <!-- src/policy.csv is no longer used (the nhi-agent's rules are the owner's, sealed with the NHI's key). -->
+    <None Remove="policy.csv" />
+  </ItemGroup>
+
+</Project>
