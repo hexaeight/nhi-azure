@@ -51,10 +51,12 @@ public sealed class Notes : INhiOps
 }
 ```
 
-- Callers send `{ "op": "note.save", "args": { ... }, "idempotency_key": "..." }`. They see your operations with `describe`.
+- Callers send `{ "op": "call", "name": "note.save", "args": { ... }, "idempotency_key": "..." }`. They see your operations with `describe`.
+- Operation names are unique within an NHI.
 - `kind` is `read` or `write`.
 - A `write` that is not idempotent gets the caller's `idempotency_key`. Apply the same key only once.
-- Return `{ "status": "applied" }` when the change is done, or `{ "status": "accepted" }` when it will be done later. A `read` returns `{ "status": "ok", ... }`.
+- Return `{ "status": "applied", ... }` when the change is done, or `{ "status": "accepted", ... }` when it will be done later. A `read` returns `{ "status": "ok", ... }`.
+- The caller gets `{ "op": "call", "status": "applied", "name": "note.save", "result": { ... } }`. `result` is everything you returned except `status`.
 - `call.CallerId` and `call.CallerEmail` are proven by the platform. Check every value in `call.Args`.
 - Refuse with `throw new HeiaRefusal("why")`.
 
@@ -148,7 +150,7 @@ You pay Azure for runs and storage, usually cents a month at low volume. The NHI
 
 ## The NHI library
 
-`src/lib/HexaEight.NhiHost.dll` is the NHI itself: one file, version 0.3.0. It contains no cloud code. Everything that touches your Azure resources is source in `src/Cloud/`, so you can read it.
+`src/lib/HexaEight.NhiHost.dll` is the NHI itself: one file, version 0.3.1. It contains no cloud code. Everything that touches your Azure resources is source in `src/Cloud/`, so you can read it.
 
 The same file is attached to this repository's [releases](https://github.com/hexaeight/nhi-azure/releases) with its SHA-256. To check your copy:
 

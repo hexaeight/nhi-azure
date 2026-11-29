@@ -3,7 +3,7 @@
 # subscription, and deploys the code. `azd deploy` later replaces the code only.
 name: hexaeight-nhi
 metadata:
-  template: hexaeight-nhi-azure@0.3.0
+  template: hexaeight-nhi-azure@0.3.1
 services:
   nhi:
     project: ./src
