@@ -3,7 +3,7 @@
 # subscription, and deploys the code. `azd deploy` later replaces the code only.
 name: hexaeight-nhi
 metadata:
-  template: hexaeight-nhi-azure@0.3.1
+  template: hexaeight-nhi-azure@0.3.2
 services:
   nhi:
     project: ./src
@@ -16,10 +16,10 @@ hooks:
       run: |
         echo ""
         echo "NHI address:  $NHI_ADDRESS"
-        echo "Set it up:    $NHI_SETUP_LINK"
+        echo "Next: open $NHI_SETUP_PAGE and paste the NHI address."
     windows:
       shell: pwsh
       run: |
         Write-Host ""
         Write-Host "NHI address:  $env:NHI_ADDRESS"
-        Write-Host "Set it up:    $env:NHI_SETUP_LINK"
+        Write-Host "Next: open $env:NHI_SETUP_PAGE and paste the NHI address."

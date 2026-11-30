@@ -52,5 +52,6 @@ output AZURE_LOCATION string = location
 output AZURE_RESOURCE_GROUP string = rg.name
 output NHI_APP_NAME string = nhi.outputs.appName
 output NHI_ADDRESS string = 'https://${nhi.outputs.hostName}/nhi'
-output NHI_SETUP_LINK string = '${setupOrigin}/nhi/setup/setup.html?nhi=https://${nhi.outputs.hostName}/nhi'
+// The setup page itself (no link carrying the address): the owner opens it and pastes the NHI address.
+output NHI_SETUP_PAGE string = '${setupOrigin}/nhi/setup/setup.html'
 output NHI_PRINCIPAL_ID string = nhi.outputs.principalId

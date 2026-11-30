@@ -76,10 +76,10 @@ azd up
    - a name for this deployment;
    - your subscription and region;
    - your email (the NHI's owner);
-   - who can use the NHI:
-     - **owner**: only you (2 NHI Credits per 30 days).
-     - **users**: anyone signed in, each seeing only their own data (72 per 30 days).
-     - **public**: an nhi-agent. Only the agents and people you allow, operation by operation (125 per 30 days). See [Who may call an nhi-agent](#who-may-call-an-nhi-agent).
+   - who can use the NHI (what it costs follows what your service serves):
+     - **owner**: **nhi-self-agent**, just you. One user, you, and only your own data (2 NHI Credits per 30 days).
+     - **users**: **nhi-user-agent**, anyone who signs in. Unlimited users, each to their own data: HexaEight proves who signed in, and your handler hands each person their own data (72 per 30 days).
+     - **public**: **nhi-agent**, the agents and people you choose. The same service for every caller you allow, operation by operation, with no split by user (125 per 30 days). See [Who may call an nhi-agent](#who-may-call-an-nhi-agent).
 2. It builds `src/` on your machine.
 3. It creates the resource group `rg-<name>` with storage, a network, the Key Vault and its two keys, and the Function App.
 4. It deploys your code.
@@ -88,17 +88,22 @@ At the end it prints:
 
 ```
 NHI address:  https://fn-xxxx.azurewebsites.net/nhi
-Set it up:    https://www.hexaeight.com/nhi/setup/setup.html?nhi=...
+Next: open https://www.hexaeight.com/nhi/setup/setup.html and paste the NHI address.
 ```
+
+Keep the NHI address: it is how you and the people you allow reach the NHI.
 
 ## 5. Give the NHI its identity
 
-1. Open the **Set it up** link and sign in with HexaEight.
-2. Choose a name:
+1. Open **https://www.hexaeight.com/nhi/setup/setup.html**.
+2. Choose **Azure Function App** and paste your NHI address.
+3. Choose a name:
    - **Generated:** a name like `nhi-quiet-river-...`.
    - **Your own domain:** `nhi-<label>.<your domain>`. The page shows a TXT record. Add it to your DNS, then click **Continue**.
+4. Choose who can use it: the same choice you gave `azd up`, with the same owner email.
+5. Approve with your phone (HexaEight Authenticator).
 
-NHI Credits are charged only when the identity is issued.
+NHI Credits are charged only when the identity is issued. Help: https://www.hexaeight.com/nhi/setup/help.html
 
 ## Who may call an nhi-agent
 
@@ -150,7 +155,7 @@ You pay Azure for runs and storage, usually cents a month at low volume. The NHI
 
 ## The NHI library
 
-`src/lib/HexaEight.NhiHost.dll` is the NHI itself: one file, version 0.3.1. It contains no cloud code. Everything that touches your Azure resources is source in `src/Cloud/`, so you can read it.
+`src/lib/HexaEight.NhiHost.dll` is the NHI itself: one file, version 0.3.2. It contains no cloud code. Everything that touches your Azure resources is source in `src/Cloud/`, so you can read it.
 
 The same file is attached to this repository's [releases](https://github.com/hexaeight/nhi-azure/releases) with its SHA-256. To check your copy:
 

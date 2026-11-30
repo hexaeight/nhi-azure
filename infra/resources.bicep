@@ -79,6 +79,29 @@ resource dataContainer 'Microsoft.Storage/storageAccounts/blobServices/container
   properties: { publicAccess: 'None' }
 }
 
+// Replay protection (NHI library 0.3.2): every call claims its one-time number under data/nonce/<hour>/ so that a
+// replayed request is refused by every instance. A claim is only needed for minutes; this rule deletes claims older
+// than a day (Azure runs lifecycle rules once a day). It touches nothing else in the store.
+resource nonceCleanup 'Microsoft.Storage/storageAccounts/managementPolicies@2023-05-01' = {
+  parent: storage
+  name: 'default'
+  properties: {
+    policy: {
+      rules: [
+        {
+          name: 'nhi-nonce-cleanup'
+          enabled: true
+          type: 'Lifecycle'
+          definition: {
+            filters: { blobTypes: [ 'blockBlob' ], prefixMatch: [ '${dataContainerName}/nonce/' ] }
+            actions: { baseBlob: { delete: { daysAfterModificationGreaterThan: 1 } } }
+          }
+        }
+      ]
+    }
+  }
+}
+
 resource vnet 'Microsoft.Network/virtualNetworks@2024-05-01' = {
   name: vnetName
   location: location
